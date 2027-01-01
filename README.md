@@ -7,6 +7,7 @@ Web app de juegos para el móvil (se instala en la pantalla de inicio y funciona
 - **Consolas**: NES, Super Nintendo, Game Boy / Color, Game Boy Advance, Mega Drive, Master System, Game Gear, Nintendo DS, Nintendo 64, PlayStation, PC Engine y Neo Geo Pocket. Mando táctil (o encima de la imagen en horizontal), mando Bluetooth, turbo, avance rápido y guardado de partida. Acepta `.zip` y `.7z`.
 - **Copia de seguridad**: exporta/importa juegos, partidas y récords en un archivo `.cvj`.
 - **Juegos gratis**: ~300 juegos *homebrew* (colección [retrobrews](https://github.com/retrobrews)) que se añaden con un toque.
+- **Mi videoteca** (`videoteca/`): catálogo de DVD con carteles de TMDB. La clave de TMDB se pega en Ajustes y se queda en el dispositivo; nunca se sube al repo.
 
 Todo se guarda en el propio móvil (IndexedDB). Las consolas se descargan solas la primera vez desde jsDelivr.
 
