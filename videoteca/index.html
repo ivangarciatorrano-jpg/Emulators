@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mi videoteca</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c8202b">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Videoteca">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b100e;--mut:#6d5a56;--line:#e6dbd8;--pan:#f6f0ee;--red:#c8202b;--tag:#ffd23e}
+@media(prefers-color-scheme:dark){:root{--bg:#150e0d;--ink:#f8efec;--mut:#b9a39e;--line:#3b2a27;--pan:#231715}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-bottom:40px;-webkit-text-size-adjust:100%}
+h1,h2{font-stretch:118%;font-weight:850;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:6px;padding:8px 14px;background:var(--pan);font-weight:650;cursor:pointer}
+button:disabled{opacity:.5}.pri{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px}
+.wrap{max-width:1240px;margin:auto;padding-inline:16px}
+header{background:var(--red);color:#fff}header .wrap{padding-block:22px 18px}
+header h1{font-size:clamp(32px,8vw,52px)}header p{margin:6px 0 14px;font-size:17px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}header button{background:#fff;color:#1b100e}
+#find{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+#find .wrap{padding-block:10px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) 132px}
+.chips{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px}.chips button{flex:none}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.warn{background:var(--tag);color:#1b100e;padding:12px 14px;border-radius:6px;margin:16px 0 0}.warn button{background:#1b100e;color:#fff;margin-top:8px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:20px 12px;padding-block:18px}
+@media(min-width:700px){#grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 20px}}
+.film{display:block;text-align:start;background:none;padding:0;font-weight:400;align-self:start}
+.cov{position:relative;aspect-ratio:2/3;border-radius:3px;overflow:hidden;background:var(--pan);display:block;box-shadow:0 1px 2px #0005,0 6px 14px #0002}
+.cov img{width:100%;height:100%;object-fit:cover;display:block}
+.alt{position:absolute;inset:0;padding:12px 10px;color:#fff;font-weight:800;font-size:17px;line-height:1.1;overflow:hidden;overflow-wrap:anywhere}
+.alt::before{content:'';display:block;height:5px;width:34px;background:var(--tag);margin-bottom:10px}
+.tag{position:absolute;left:0;bottom:8px;background:var(--tag);color:#1b100e;font-size:13px;font-weight:700;padding:2px 8px}
+.film strong{display:block;margin-top:8px;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.film small,.opt small{font-size:13px;color:var(--mut);display:block;line-height:1.3}
+footer{border-top:1px solid var(--line);padding-block:18px;color:var(--mut);font-size:14px}footer img{height:16px;display:block;margin-bottom:8px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(760px,100%);max-width:100%;max-height:100%;margin:auto;border-radius:10px}dialog::backdrop{background:#150e0dcc}
+@media(max-width:700px){dialog{width:100%;height:100%;border-radius:0}}
+.top{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line)}.top h2{font-size:21px}
+.in{padding:16px;display:grid;gap:16px}.in p{margin:0}.msg{color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:start}.two div{display:grid;gap:8px}
+#fields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}#fields label{grid-column:span 6;font-size:14px;font-weight:600}#fields .h{grid-column:span 3}#fields .t{grid-column:span 2}#fields input,#fields select,#fields textarea{margin-top:4px;font-weight:400}
+.ck{display:flex;align-items:center;gap:10px}.ck input{width:22px;min-height:22px;margin:0!important}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 10px}.opt{padding:0;background:none;text-align:start;font-weight:600;font-size:14px;line-height:1.25;align-self:start}.opt .cov{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Mi videoteca</h1><p id="count">Cargando…</p><div class="acts"><button id="bAdd">Añadir película</button><button id="bSet">Ajustes</button></div></div></header>
+<section id="find"><div class="wrap"><input id="q" type="search" placeholder="Título, director, actor…" aria-label="Buscar"><select id="sort" aria-label="Ordenar"><option value="az">Título A-Z</option><option value="year">Año</option><option value="new">Recientes</option></select><div class="chips" id="chips"></div></div></section>
+<main class="wrap"><p class="warn" id="note" role="status" hidden></p><section id="grid" aria-label="Películas"></section></main>
+<footer><div class="wrap"><img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB" onerror="this.remove()">Créditos: carteles de <a href="https://www.themoviedb.org/" style="color:inherit">The Movie Database (TMDB)</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</div></footer>
+
+<dialog id="dFilm" aria-labelledby="ft"><form id="form"><div class="top"><button type="button" data-x>Cerrar</button><h2 id="ft">Ficha</h2><button class="pri">Guardar</button></div><div class="in"><div class="two"><span class="cov" id="fCov"></span><div><button type="button" id="fPick">Elegir cartel</button><button type="button" id="fOk">Es el cartel correcto</button><button type="button" id="fNo">Quitar cartel</button><p class="msg" id="fMsg" role="status"></p></div></div><div id="fields"></div><div class="acts"><button type="button" id="fDel">Eliminar película</button></div></div></form></dialog>
+<dialog id="dPick" aria-labelledby="pt"><div class="top"><button data-x>Cerrar</button><h2 id="pt">Elegir cartel</h2><span></span></div><div class="in"><form class="row" id="pForm"><input id="pq" type="search" aria-label="Título" placeholder="Título de la película"><button class="pri">Buscar</button></form><p class="msg" id="pMsg" role="status"></p><div id="opts"></div></div></dialog>
+<dialog id="dSet" aria-labelledby="st"><div class="top"><button data-x>Cerrar</button><h2 id="st">Ajustes</h2><span></span></div><div class="in">
+<p><b>Clave de TMDB.</b> Crea una cuenta gratis en <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener" style="color:inherit">themoviedb.org</a>, entra en Ajustes de la cuenta, API, y copia la clave. Se guarda solo en este dispositivo.</p>
+<form class="row" id="kForm"><input id="key" type="password" autocomplete="off" aria-label="Clave de TMDB" placeholder="Pega aquí la clave"><button class="pri">Guardar</button></form>
+<p class="msg" id="sMsg" role="status"></p>
+<div class="acts"><button id="bAll">Buscar los carteles que faltan</button></div>
+<p><b>Copia de seguridad.</b> Los cambios viven en este dispositivo. Descarga una copia de vez en cuando. También puedes importar aquí el CSV exportado desde la videoteca de Claude: añade solo las películas nuevas.</p>
+<div class="acts"><button id="bOut">Descargar copia</button><button id="bIn">Importar copia o CSV</button></div><input type="file" id="file" accept=".json,.csv,text/csv,application/json" hidden></div></dialog>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),bare=s=>norm(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim(),sortKey=s=>bare(s).replace(/^(el|la|los|las|un|una|the|a|an) /,'');
+const F=[['title','Título'],['original','Título original'],['year','Año','t','number'],['minutes','Minutos','t','number'],['format','Formato','t',['DVD','Blu-ray','4K UHD','Otro']],['director','Dirección'],['cast','Reparto'],['genre','Género','h'],['ean','Código de barras','h'],['place','Dónde está','h'],['rating','Mi nota','h',['','1','2','3','4','5','6','7','8','9','10']],['lent','Prestada a'],['notes','Notas','','area'],['seen','Ya la he visto','','check']];
+$('fields').innerHTML=F.map(([k,l,c='',t])=>t==='check'?`<label class="ck"><input type="checkbox" id="x_${k}">${l}</label>`:`<label class="${c}">${l}${Array.isArray(t)?`<select id="x_${k}">${t.map(o=>`<option>${o}</option>`).join('')}</select>`:t==='area'?`<textarea id="x_${k}" rows="3"></textarea>`:`<input id="x_${k}" type="${t||'text'}" autocomplete="off">`}</label>`).join('');
+const LS='videoteca-v1',KS='videoteca-tmdb';let S={films:[],gone:[]},filter='all',key='',cur=null;
+const load=k=>{try{return localStorage.getItem(k)}catch{return null}};
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));return true}catch{note('No se ha podido guardar en este dispositivo. Descarga una copia desde Ajustes.');return false}}
+const note=(t,b)=>{$('note').hidden=!t;$('note').textContent=t||'';if(b){const x=document.createElement('button');x.textContent=b[0];x.onclick=b[1];$('note').append(document.createElement('br'),x)}};
+const IMG=(p,w=342)=>/^\/[\w.-]+$/.test(p||'')?`https://image.tmdb.org/t/p/w${w}${p}`:'';
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt())%5;return['#8d121b','#1f4a5a','#5a3b14','#3d2a55','#274a2c'][h]};
+const cover=f=>IMG(f.poster)?`<img loading="lazy" src="${IMG(f.poster)}" alt="">`:`<span class="alt" style="background:${hue(f.title||'?')}">${esc(f.title||'Sin título')}</span>`;
+const CH={all:['Todas',()=>1],no:['Sin cartel',f=>!f.poster],doubt:['Por comprobar',f=>f.doubt],dup:['Repetidas',f=>f.dup],unseen:['Sin ver',f=>!f.seen],lent:['Prestadas',f=>f.lent]};
+function render(){const A=S.films;$('count').textContent=A.length+(A.length===1?' película':' películas');
+  $('chips').innerHTML=Object.entries(CH).map(([k,[l,t]])=>`<button data-k="${k}" aria-pressed="${k===filter}">${l} ${A.filter(t).length}</button>`).join('');
+  const w=norm($('q').value).split(/\s+/).filter(Boolean),s=$('sort').value,L=A.filter(CH[filter][1]).filter(f=>{const h=norm(F.map(x=>f[x[0]]).join(' '));return w.every(x=>h.includes(x))});
+  s==='new'?L.reverse():L.sort((a,b)=>s==='year'?(b.year||0)-(a.year||0):sortKey(a.title).localeCompare(sortKey(b.title),'es',{numeric:true}));
+  $('grid').innerHTML=L.map(f=>`<button class="film" data-id="${esc(f.id)}"><span class="cov">${cover(f)}${f.lent?'<span class="tag">Prestada</span>':f.doubt?'<span class="tag">Comprobar</span>':f.dup?'<span class="tag">Repetida</span>':''}</span><strong>${esc(f.title)}</strong><small>${esc([f.year,f.director].filter(Boolean).join(' · '))}</small></button>`).join('')||'<p style="grid-column:1/-1">Ninguna película coincide.</p>'}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){filter=b.dataset.k;render()}};$('q').oninput=$('sort').onchange=render;
+$('grid').onclick=e=>{const b=e.target.closest('.film');if(b)open(S.films.find(f=>f.id===b.dataset.id))};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+/* ---- TMDB ---- */
+async function api(path,p={},n=0){const u=new URL('https://api.themoviedb.org/3/'+path),h={};for(const k in p)if(p[k])u.searchParams.set(k,p[k]);if(key.startsWith('eyJ'))h.Authorization='Bearer '+key;else u.searchParams.set('api_key',key);
+  const r=await fetch(u,{headers:h});if(r.status===429&&n<3){await new Promise(k=>setTimeout(k,2000*(n+1)));return api(path,p,n+1)}if(r.status===401)throw new Error('TMDB no acepta la clave. Revísala en Ajustes.');if(!r.ok)throw new Error('TMDB responde con el error '+r.status);return r.json()}
+const find=async(q,kind,year)=>((await api('search/'+kind,{query:q,language:'es-ES',[kind==='tv'?'first_air_date_year':'year']:year})).results||[]).map(r=>({id:r.id,kind,title:r.title||r.name||'',original:r.original_title||r.original_name||'',year:+String(r.release_date||r.first_air_date||'').slice(0,4)||null,poster:r.poster_path}));
+function score(f,r){const a=[f.title,f.original].map(bare).filter(Boolean),b=[r.title,r.original].map(bare).filter(Boolean);let s=a.some(x=>b.includes(x))?3:a.some(x=>b.some(y=>x.startsWith(y)||y.startsWith(x)||x.endsWith(y)))?2:0;if(f.year&&r.year){const d=Math.abs(f.year-r.year);s+=d===0?3:d===1?2:-3}if(!r.poster)s-=4;return s}
+/* Devuelve el mejor resultado; "sure" solo si coinciden título y año */
+async function match(f){const tv=/temporada|serie completa/i.test(f.title),cut=s=>String(s||'').replace(/\(.*?\)/g,'').replace(/:?\s*(primera|segunda|tercera|cuarta|quinta|\d+ª?) temporada.*/i,'').trim();
+  const Q=[...new Set([cut(f.original),cut(f.title),cut(f.title).split(/:| o: /)[0].trim()].filter(Boolean))];let best=null,bs=-9;
+  for(const y of f.year?[f.year,0]:[0])for(const q of Q){for(const r of await find(q,tv?'tv':'movie',y)){const s=score(f,r);if(s>bs){bs=s;best=r}}if(bs>=6)break}
+  return best&&best.poster&&bs>=2?{...best,sure:bs>=5}:null}
+const apply=(f,r,doubt)=>{f.poster=r.poster;f.tmdb=r.id;f.kind=r.kind;f.doubt=!!doubt;if(!doubt){f.year||=r.year;if(r.original&&bare(r.original)!==bare(f.title))f.original||=r.original}};
+let running=false;
+async function all(){if(!key)return $('dSet').showModal();if(running)return;running=true;$('bAll').disabled=true;const T=S.films.filter(f=>!f.poster);let i=0,done=0,stop='';
+  const work=async()=>{while(i<T.length&&!stop){const f=T[i++];try{const r=await match(f);if(r&&S.films.includes(f)&&!f.poster)apply(f,r,!r.sure)}catch(e){stop=e instanceof TypeError?'No hay conexión con TMDB.':e.message}done++;note(`Buscando carteles: ${done} de ${T.length}`);if(done%8===0){save();render()}}};
+  await Promise.all([work(),work(),work(),work()]);save();render();running=false;$('bAll').disabled=false;const n=S.films.filter(f=>!f.poster).length,d=S.films.filter(f=>f.doubt).length;
+  if(stop)note(stop,['Reintentar',all]);else note([n?`${n} sin cartel.`:'Todas tienen cartel.',d?`${d} por comprobar: el título o el año no coinciden del todo.`:''].join(' '),d?['Ver las dudosas',()=>{filter='doubt';note('');render()}]:['Cerrar',()=>note('')])}
+$('bAll').onclick=()=>{$('dSet').close();all()};
+
+/* ---- ficha ---- */
+const fill=f=>{for(const[k,,,t]of F){const e=$('x_'+k);t==='check'?e.checked=!!f[k]:e.value=f[k]??(k==='format'?'DVD':'')}};
+function head(){$('fCov').innerHTML=cover(cur);$('fOk').hidden=!cur.doubt;$('fNo').hidden=!cur.poster}
+function open(f){cur={...f};$('ft').textContent=f.id?'Ficha':'Nueva película';$('fDel').hidden=!f.id;$('fDel').textContent='Eliminar película';$('fMsg').textContent=f.doubt?'Cartel por comprobar.':f.dup?'Puede estar repetida. Al guardar se da por buena.':'';fill(cur);head();$('dFilm').showModal();$('dFilm').scrollTop=0}
+$('form').onsubmit=e=>{e.preventDefault();const o={...cur};for(const[k,,,t]of F){const x=$('x_'+k);o[k]=t==='check'?x.checked:t==='number'?(+x.value||null):x.value.trim()}if(!o.title){$('fMsg').textContent='Falta el título.';return}o.dup=false;
+  if(o.id)S.films=S.films.map(f=>f.id===o.id?o:f);else{o.id='n'+Date.now().toString(36);S.films.push(o)}if(save())$('dFilm').close();render()};
+$('fOk').onclick=()=>{cur.doubt=false;head();$('fMsg').textContent='Confirmado. Pulsa Guardar.'};$('fNo').onclick=()=>{cur.poster=null;cur.tmdb=null;cur.doubt=false;head()};
+$('fDel').onclick=()=>{const b=$('fDel');if(b.textContent!=='Sí, eliminar'){b.textContent='Sí, eliminar';return}S.gone.push(cur.id);S.films=S.films.filter(f=>f.id!==cur.id);save();$('dFilm').close();render()};
+
+/* ---- elegir cartel / añadir ---- */
+let adding=false,res=[];
+function pick(add){if(!key)return $('dSet').showModal();adding=add;$('pt').textContent=add?'Añadir película':'Elegir cartel';$('pq').value=add?'':$('x_title').value;$('opts').innerHTML='';$('pMsg').textContent=add?'Busca por título y toca la tuya.':'';$('dPick').showModal();if(!add)look()}
+const show=()=>$('opts').innerHTML=res.map((r,i)=>`<button class="opt" data-i="${i}"><span class="cov">${cover(r)}</span>${esc(r.title)}<small>${esc([r.year,r.kind==='tv'?'Serie':''].filter(Boolean).join(' · '))}</small></button>`).join('');
+async function look(){const q=$('pq').value.trim();if(!q)return;$('pMsg').textContent='Buscando…';try{const[a,b]=await Promise.all([find(q,'movie'),find(q,'tv')]);res=[...a,...b.slice(0,6)].filter(r=>adding||r.poster);let m='';
+  if(!adding&&cur.tmdb){const im=await api(`${cur.kind==='tv'?'tv':'movie'}/${+cur.tmdb}/images`,{include_image_language:'es,en,null'});const P=(im.posters||[]).sort((x,y)=>(y.iso_639_1==='es')-(x.iso_639_1==='es')).slice(0,24);res=[...P.map(p=>({id:cur.tmdb,kind:cur.kind,title:p.iso_639_1==='es'?'En español':'Otra versión',same:1,poster:p.file_path})),...res];m='Primero, otros carteles de la película elegida. Debajo, otras películas.'}
+  show();$('pMsg').textContent=res.length?m||'Toca la película correcta.':'Sin resultados. Prueba con el título original.'}catch(e){$('pMsg').textContent=e instanceof TypeError?'No hay conexión con TMDB.':e.message}}
+$('pForm').onsubmit=e=>{e.preventDefault();look()};$('fPick').onclick=()=>pick(false);
+$('bAdd').onclick=()=>key?pick(true):open({title:''});
+$('opts').onclick=async e=>{const b=e.target.closest('.opt');if(!b)return;const r=res[b.dataset.i];
+  if(!adding){if(r.same)cur.poster=r.poster,cur.doubt=false;else{apply(cur,r,false);if(!$('x_year').value&&r.year)$('x_year').value=r.year}$('dPick').close();head();$('fMsg').textContent='Cartel cambiado. Pulsa Guardar.';return}
+  const f={title:r.title,original:bare(r.original)!==bare(r.title)?r.original:'',year:r.year,poster:r.poster,tmdb:r.id,kind:r.kind,format:'DVD'};$('pMsg').textContent='Cargando datos…';
+  try{const d=await api(`${r.kind}/${r.id}`,{language:'es-ES',append_to_response:'credits'});f.minutes=d.runtime||null;f.genre=d.genres?.[0]?.name||'';f.director=(d.credits?.crew||[]).filter(c=>c.job==='Director').map(c=>c.name).join(', ');f.cast=(d.credits?.cast||[]).slice(0,4).map(c=>c.name).join(', ')}catch{}
+  f.dup=S.films.some(x=>bare(x.title)===bare(f.title)&&x.year===f.year);$('dPick').close();open(f)};
+
+/* ---- ajustes ---- */
+$('bSet').onclick=()=>{$('key').value=key;$('sMsg').textContent='';$('dSet').showModal()};
+$('kForm').onsubmit=async e=>{e.preventDefault();key=$('key').value.trim();if(!key){try{localStorage.removeItem(KS)}catch{}return $('sMsg').textContent='Clave borrada.'}$('sMsg').textContent='Comprobando la clave…';try{await api('configuration');try{localStorage.setItem(KS,key)}catch{}$('dSet').close();all()}catch(x){key=load(KS)||'';$('sMsg').textContent=x instanceof TypeError?'No hay conexión con TMDB.':x.message}};
+$('bOut').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='videoteca.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('bIn').onclick=()=>$('file').click();
+function csv(t){const R=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"')t[i+1]==='"'?(c+='"',i++):q=false;else c+=x}else if(x==='"')q=true;else if(x===';'){r.push(c);c=''}else if(x==='\n'){r.push(c.replace(/\r$/,''));R.push(r);r=[];c=''}else c+=x}if(c||r.length){r.push(c);R.push(r)}return R}
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const t=(await f.text()).replace(/^\ufeff/,'');let N;if(t.trim()[0]==='{'||t.trim()[0]==='['){const j=JSON.parse(t);N=Array.isArray(j)?j:j.films}else{const[h,...R]=csv(t),K=h.map(x=>F.find(y=>y[1]===x||(y[0]==='place'&&/^Dónde/.test(x)))?.[0]);if(!K.includes('title'))throw 0;N=R.map(r=>Object.fromEntries(K.map((k,i)=>[k,k==='seen'?/^s/i.test(r[i]):k==='year'||k==='minutes'?+r[i]||null:r[i]]).filter(x=>x[0])))}
+  if(!Array.isArray(N))throw 0;let n=0;const have=new Set(S.films.map(f=>bare(f.title)+f.year+(f.format||'DVD')));for(const o of N){if(!o?.title||typeof o.title!=='string')continue;const k=bare(o.title)+(o.year||null)+(o.format||'DVD');if(have.has(k)||have.has(bare(o.title)+undefined+(o.format||'DVD')))continue;have.add(k);S.films.push({...o,id:'i'+Date.now().toString(36)+n++})}
+  save();render();$('sMsg').textContent=`${n} películas nuevas importadas.`}catch{$('sMsg').textContent='Ese archivo no es una copia ni un CSV de la videoteca.'}};
+
+(async()=>{key=load(KS)||'';try{const o=JSON.parse(load(LS)||'null');if(Array.isArray(o?.films))S={films:o.films,gone:o.gone||[]}}catch{}
+  try{const r=await fetch('peliculas.json',{cache:'no-cache'}),L=await r.json(),h=new Set([...S.films.map(f=>f.id),...S.gone]);S.films.push(...L.filter(f=>!h.has(f.id)))}catch{if(!S.films.length)note('No se ha podido cargar la lista. Comprueba la conexión y vuelve a abrir.')}
+  render();try{navigator.storage?.persist?.()}catch{}
+  if(S.films.some(f=>!f.poster)&&$('note').hidden)key?all():note('Faltan los carteles. Pega tu clave gratuita de TMDB y se buscan solos.',['Poner la clave',()=>$('bSet').click()])})();
+}</script>
+</body>
+</html>
